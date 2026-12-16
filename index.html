@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sistem Komisariat · GMNI Fisipol UGM</title>
+<meta name="description" content="Rumah kerja DPK GMNI Fisipol UGM: agenda, relasi alumni, masterclass, pelaporan kegiatan, sewa sekretariat, perjalanan dinas, dan arsip.">
+<meta name="theme-color" content="#370E5B">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/gaya.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="lewati" href="#isi">Langsung ke isi</a>
+
+<header class="bar">
+  <div class="wrap bar-dalam">
+    <a class="org" href="#/"><img src="assets/logo-komisariat.png" alt="" width="256" height="256"><span>GMNI Fisipol UGM<small>Sistem Komisariat 2026/2027</small></span></a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Menu utama">
+      <a href="#/" data-menu="beranda">Beranda</a>
+      <a href="#/relasi" data-menu="relasi">Relasi Alumni</a>
+      <a href="#/masterclass" data-menu="masterclass">Masterclass</a>
+      <a href="#/pelaporan" data-menu="pelaporan">Pelaporan</a>
+      <a href="#/sewa" data-menu="sewa">Sewa</a>
+      <a href="#/dinas" data-menu="dinas">Dinas</a>
+      <a href="#/arsip" data-menu="arsip">Arsip</a>
+    </nav>
+  </div>
+</header>
+<div class="pola" aria-hidden="true"></div>
+<p class="pita-mode" id="pita-mode" hidden><span class="wrap">Mode contoh: data di bawah adalah contoh dan perubahan hanya tersimpan di browser ini. Sambungkan ke Google Sheet lewat <code>js/konfigurasi.js</code>.</span></p>
+
+<main id="isi" tabindex="-1">
+  <section class="kepala"><div class="wrap"><h1>Memuat sistem komisariat</h1><p class="lead">Sebentar, data sedang diambil.</p></div></section>
+</main>
+
+<footer class="kaki">
+  <div class="pola" aria-hidden="true"></div>
+  <div class="wrap kaki-dalam">
+    <p class="besar"><img src="assets/logo-komisariat.png" alt="" width="256" height="256">GMNI Fisipol UGM</p>
+    <div class="kolom">
+      <p>Dewan Pengurus Komisariat GMNI Fisipol UGM, kepengurusan 2026/2027. Sistem ini diwariskan dari periode ke periode lewat akun GitHub sekretariat.</p>
+      <p>Data tersimpan di Google Sheet dan Google Drive sekretariat. Semua pengajuan, persetujuan, dan tugas bisa dilihat seluruh anggota.</p>
+      <p>Ada yang salah atau ingin menambah fitur? Hubungi Sekretaris, atau baca <code>README.md</code> di repositori.</p>
+    </div>
+  </div>
+</footer>
+
+<p class="kabar" id="kabar" role="status" aria-live="polite"></p>
+
+<noscript><p class="wrap">Sistem ini butuh JavaScript. Aktifkan JavaScript di browsermu.</p></noscript>
+<script src="js/konfigurasi.js"></script>
+<script src="js/data-contoh.js"></script>
+<script src="js/inti.js"></script>
+<script src="js/halaman/beranda.js"></script>
+<script src="js/halaman/relasi.js"></script>
+<script src="js/halaman/masterclass.js"></script>
+<script src="js/halaman/pelaporan.js"></script>
+<script src="js/halaman/sewa.js"></script>
+<script src="js/halaman/dinas.js"></script>
+<script src="js/halaman/arsip.js"></script>
+</body>
+</html>
