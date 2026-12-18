@@ -76,7 +76,7 @@ Kerjakan dengan akun Google sekretariat, karena Drive dan email akan atas nama a
 1. **Buat Google Sheet** baru, misalnya "Sistem Komisariat GMNI Fisipol UGM".
 2. Di Sheet itu buka **Ekstensi → Apps Script**. Hapus isi `Code.gs`, tempel isi `apps-script/Code.gs`.
    Buka **Setelan proyek**, centang *Tampilkan file manifes "appsscript.json"*, lalu tempel isi `apps-script/appsscript.json`.
-3. Pilih fungsi **`pasang`** di bilah atas, tekan **Jalankan**, dan izinkan aksesnya. Fungsi ini membuat semua tab Sheet, folder Drive induk, pengingat harian pukul 07.00, dan baris arsip AD/ART.
+3. Muat ulang spreadsheet, lalu klik menu **Sistem Komisariat → Siapkan tab, folder, dan pengingat** dan izinkan aksesnya. (Cara lain: di editor Apps Script pilih fungsi **`pasang`**, tekan **Jalankan**.) Fungsi ini membuat semua tab Sheet, folder Drive induk, pengingat harian pukul 07.00, dan baris arsip AD/ART.
 4. Buka **Setelan proyek → Properti skrip** dan isi:
    - `KODE_PENGURUS`, `KODE_PENGAJAR`, `KODE_RUMAHTANGGA`, `KODE_BENDAHARA`, `KODE_KOMISARIS`: kode akses, buat sendiri, jangan pakai tanggal lahir atau nama.
    - `EMAIL_SEKRETARIS`, `EMAIL_RUMAHTANGGA`, `EMAIL_BENDAHARA`, `EMAIL_KOMISARIS`: penerima notifikasi. Boleh lebih dari satu, dipisah koma (misalnya dua bendahara).

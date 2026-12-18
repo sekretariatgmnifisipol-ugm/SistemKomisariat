@@ -25,6 +25,21 @@ const KOLOM = {
   // Buku riwayat: setiap tindakan dari situs, siapa, dari perangkat apa. Tidak pernah dikirim ke situs.
   riwayat: ['waktu', 'aksi', 'tabel', 'id_data', 'oleh', 'peran', 'perangkat', 'id_perangkat', 'keterangan']
 };
+// Urutan tab di spreadsheet: yang paling sering dibuka pengurus di depan.
+const URUTAN_TAB = ['sewa', 'agenda', 'dokumen', 'dinas', 'tugas', 'riwayat', 'alumni', 'progres', 'kelas', 'konten', 'arsip'];
+// Keterangan tiap kolom, tampil sebagai catatan saat kursor diarahkan ke judul kolom.
+const KETERANGAN = {
+  id: 'Kode unik baris. Jangan diubah.', status: 'Tahap pengajuan saat ini.', dibuat: 'Tanggal pengajuan masuk.',
+  dikirim: 'Waktu persis pengajuan dikirim dari situs.', perangkat: 'Jenis HP/laptop, peramban, dan ukuran layar pengirim.',
+  id_perangkat: 'Kode acak yang menetap di peramban pengirim. Kode sama = perangkat sama.',
+  peminjam: 'Nama peminjam atau organisasi.', status_peminjam: 'Kader (tarif kader) atau Umum.', kontak: 'WhatsApp atau email peminjam. Tidak tampil di situs.',
+  barang: 'Barang dan jumlahnya, misal sekre:1,proyektor:1.', mulai: 'Tanggal mulai (yyyy-mm-dd).', selesai: 'Tanggal selesai (yyyy-mm-dd).',
+  jam_mulai: 'Jam mulai pakai, berlaku tiap hari dalam rentang tanggal.', jam_selesai: 'Jam selesai pakai.', biaya: 'Total biaya dalam rupiah.',
+  bukti: 'Tautan bukti bayar QRIS di Drive.', diputuskan_oleh: 'Nama pengurus Rumah Tangga yang memberi keputusan.', catatan_rt: 'Catatan Rumah Tangga untuk peminjam.',
+  diusulkan_oleh: 'Nama anggota yang mengusulkan agenda.', pengaju: 'Nama pengaju.', email: 'Email pengaju. Tidak tampil di situs.',
+  waktu: 'Kapan tindakan terjadi.', aksi: 'Jenis tindakan dari situs.', tabel: 'Tab yang berubah.', id_data: 'Kode baris yang berubah.',
+  oleh: 'Nama orang yang melakukan tindakan.', peran: 'Kode akses yang dipakai (pengurus, rumahtangga, bendahara, komisaris).', keterangan: 'Ringkasan tindakan.'
+};
 // Tabel yang tidak dibagikan ke situs sama sekali.
 const RAHASIA = ['riwayat'];
 // Kolom pribadi: tersimpan di Sheet, TIDAK pernah dikirim ke situs.
@@ -52,7 +67,12 @@ const PROPERTI_AWAL = {
 /* ===================== PASANG (jalankan sekali) ===================== */
 /** Membuat semua sheet, folder Drive induk, properti kosong, dan pengingat harian. */
 function pasang() {
-  Object.keys(KOLOM).forEach(function (t) { sheet_(t); });
+  URUTAN_TAB.forEach(function (t) { sheet_(t); });
+  // Buang lembar bawaan yang kosong ("Sheet1" / "Lembar1").
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  ss.getSheets().forEach(function (sh) { if (!KOLOM[sh.getName()] && sh.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(sh); });
+  URUTAN_TAB.forEach(function (t, i) { ss.setActiveSheet(ss.getSheetByName(t)); ss.moveActiveSheet(i + 1); });
+  ss.setActiveSheet(ss.getSheetByName(URUTAN_TAB[0]));
   const p = PropertiesService.getScriptProperties();
   Object.keys(PROPERTI_AWAL).forEach(function (k) { if (p.getProperty(k) == null) p.setProperty(k, PROPERTI_AWAL[k]); });
   if (!prop_('FOLDER_INDUK_ID')) {
@@ -69,7 +89,24 @@ function pasang() {
      ['AR-04', 'Alur pelaporan kegiatan dan perjalanan dinas', 'Peraturan Organisasi', '2026', '', 'Siapa menyetujui apa.', '', 'dokumen/alur-pelaporan.md']
     ].forEach(function (r) { sheet_('arsip').appendRow(r); });
   }
-  Logger.log('Selesai. Folder induk: https://drive.google.com/drive/folders/' + prop_('FOLDER_INDUK_ID') + '\nIsi kode dan email di Project Settings > Script Properties.');
+  const pesan = 'Selesai. Semua tab sudah dibuat.\n\nFolder berkas unggahan: https://drive.google.com/drive/folders/' + prop_('FOLDER_INDUK_ID') +
+    '\n\nLangkah berikutnya: isi kode akses dan email di Ekstensi > Apps Script > Setelan proyek > Properti skrip.';
+  Logger.log(pesan);
+  try { SpreadsheetApp.getUi().alert('Sistem Komisariat', pesan, SpreadsheetApp.getUi().ButtonSet.OK); } catch (e) {}
+}
+
+/* Menu di spreadsheet, supaya pengurus tidak perlu membuka editor skrip. */
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Sistem Komisariat')
+    .addItem('Siapkan tab, folder, dan pengingat', 'pasang')
+    .addItem('Kirim email uji ke sekretaris', 'ujiEmailMenu')
+    .addSeparator()
+    .addItem('Hapus data uji (judul/nama diawali TES)', 'hapusTes')
+    .addToUi();
+}
+function ujiEmailMenu() {
+  const n = kirimEmail_(prop_('EMAIL_SEKRETARIS'), 'Uji email sistem', '<p>Kalau email ini sampai, notifikasi sistem sudah berjalan.</p>');
+  SpreadsheetApp.getUi().alert(n ? 'Email uji terkirim ke ' + prop_('EMAIL_SEKRETARIS') + '.' : 'EMAIL_SEKRETARIS belum diisi di Properti skrip.');
 }
 
 /* ===================== SHEET ===================== */
@@ -95,6 +132,8 @@ function rapikan_(sh, n) {
   sh.getRange(1, 1, 1, n).setFontWeight('bold').setFontColor('#FFFDF7').setBackground('#370E5B');
   try { sh.getRange(1, 1, sh.getMaxRows(), n).applyRowBanding(SpreadsheetApp.BandingTheme.YELLOW, true, false); } catch (e) {}
   sh.setColumnWidths(1, n, 150);
+  const kepala = sh.getRange(1, 1, 1, n).getValues()[0];
+  sh.getRange(1, 1, 1, n).setNotes([kepala.map(function (k) { return KETERANGAN[k] || ''; })]);
 }
 function kepala_(sh) { return sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String); }
 function nilaiKeluar_(k, v) {
